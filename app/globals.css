@@ -26,8 +26,8 @@
   --signal: #e8b94d;
 
   /* Shape */
-  --radius-media: 20px;
-  --radius-pill: 999px;
+  --radius-media: 0;
+  --radius-pill: 4px;
 
   /* Legacy font aliases so older components do not break */
   --font-source-serif: var(--font-geist);
@@ -76,24 +76,24 @@ h3 {
 }
 
 .display {
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .headline {
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-/* Second half of a sentence fades to gray */
+/* Keep secondary headline text readable without competing with the main text. */
 .headline .muted,
 .muted-text {
-  color: #a3aaa6;
+  color: var(--ink-soft);
 }
 
 .lead {
@@ -107,7 +107,7 @@ h3 {
   width: 100%;
   max-width: none;
   margin-inline: auto;
-  padding-inline: clamp(16px, 3vw, 32px);
+  padding-inline: clamp(20px, 4vw, 64px);
 }
 
 .section {
@@ -121,18 +121,13 @@ h3 {
 }
 
 /* Dark overlay for full-bleed hero images */
-.hero-overlay {
-  background:
-    linear-gradient(180deg, rgba(8, 20, 16, 0.55) 0%, rgba(8, 20, 16, 0.15) 45%, rgba(8, 20, 16, 0.7) 100%);
-}
-
 /* ---------- Pills and buttons ---------- */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 3px;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
@@ -210,7 +205,7 @@ h3 {
   width: 28px;
   height: 28px;
   margin: -6px -8px -6px 0;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--leaf);
   color: #fff;
 }
@@ -226,7 +221,7 @@ h3 {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 3px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -251,19 +246,6 @@ h3 {
   margin-top: 8px;
   font-size: 0.8125rem;
   color: var(--ink-soft);
-}
-
-/* Giant faded wordmark for the footer */
-.wordmark {
-  font-size: clamp(5rem, 22vw, 22rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-  background: linear-gradient(180deg, #e6e9e4 0%, rgba(246, 247, 244, 0) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  user-select: none;
 }
 
 /* ---------- Motion ---------- */

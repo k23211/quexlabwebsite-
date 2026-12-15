@@ -6,7 +6,6 @@
 <title>Albert Agyapong – Digital Business Card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{
   --page:#e8e8eb; --page2:#f7f7f8; --fg:#1a1a1d; --line:rgba(0,0,0,.2); --chip:rgba(0,0,0,.05); --on-bg:#1a1a1d; --on-fg:#fff;
@@ -114,7 +113,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 #imgPanel p{margin:0 0 10px}
 .brand{position:absolute;z-index:2;right:5cqw;top:29.5cqw;width:23cqw;text-align:center;font-weight:700;font-size:2.4cqw;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .tilt[data-orient="portrait"] .brand{left:46cqw;right:auto;top:17.5cqw;width:auto;text-align:left;font-size:4.2cqw}
-body.view .controls,body.view #vc,body.view #imgPanel{display:none}
+body.view .tools,body.view #imgPanel{display:none}
 body.view{justify-content:center}
 @media (prefers-reduced-motion:reduce){.tilt,.flip{transition:none}}
 </style>
@@ -163,7 +162,7 @@ body.view{justify-content:center}
 </div>
 
 <div class="controls">
- <div class="row">
+ <div class="row tools">
   <button class="chip" id="flipBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>Flip card</button>
   <span class="sep"></span>
   <button class="chip" type="button" data-orient="landscape" aria-pressed="true">Landscape</button>
@@ -203,12 +202,11 @@ body.view{justify-content:center}
   document.querySelectorAll('.chip[data-theme]').forEach(function(b){b.addEventListener('click',function(){setLogo(b.getAttribute('data-theme'));});});
   var CARD_URL='https://quexlabtechnologies.com/card.html#view';
   var VQ=['BEGIN:VCARD','VERSION:3.0','N:Agyapong;Albert','FN:Albert Agyapong','ORG:Agriquex Solutions','TITLE:Creator of Agriquex Hub','TEL:+233554737934','EMAIL:agyapongalbert01@gmail.com','URL:https://quexlabtechnologies.com','END:VCARD'].join('\n');
+  var QRIMG={card:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMCAIAAABGWwIdAAAGuUlEQVR42u3dQY7bMBBE0TjQ/a88OUESAm40qqj31oOxTMkf1KLBz68X+/n5Wfusz+cTdT2b13zyf9yvnTVs9PsXgEgBiBQgUgAiBSBSgEgBiBQgUgAiBSBSQJ3n5I/SZspOpM06Ta1h4xzc5nzfm2fcbv2d2kkBXvcARAoQKQCRAhApQKQARAoQKQCRAhApoNAz9Y82Z6ZuPZ/uVpvrkzYn2Pispv1O7aQAr3sAIgWIFIBIAYgUIFIAIgWIFIBIAYgUUOixBP+Wdh7c1Gxa2vl0jecJYicFIFKASAGIFCBSACIFIFKASAGIFCBSACIF8Bdm9/5jahZs6oy2zbPezNN13S87KQCRAhApQKQARAoQKQCRAhApQKQARAoQKYAYY7N7t84fpZ1PtzkvtvlZjbONjb+Lxt+pnRQgUgAiBYgUgEgBiBQgUgAiBYgUgEgBiBRQ6Gh2L21+Lc3UTNnUvXAe3DvX+dbfqZ0UIFIAIgWIFIBIAYgUIFIAIgWIFIBIAYgUUOh583zWJuu8sz63rvObnx87KUCkAEQKECkAkQIQKUCkAEQKECkAkQIQKaDQ6rl7m/NHU+edbZ6pl/bdG9163zd/g2nPj50U4HUPQKQAkQIQKQCRAkQKQKQAkQIQKQCRAgodze5NzelszgRtzhZtznlNfVbjfN/UGt4629h4zSf3wk4K8LoHIFKASAGIFIBIASIFIFKASAGIFIBIAYWetAtKO8OucX3SZglvXedNjXOUU9dsJwV43QMQKUCkAEQKQKQAkQIQKUCkAEQKQKSAQp/GM+OmPmt1oS+duUv7Xp6NnDWc+l52UoDXPQCRAkQKQKQARAoQKQCRAkQKQKQARAoodDTsY84r53ttzp01zhs2ruGmxufHTgrwugcgUoBIAYgUgEgBIgUgUoBIAYgUgEgBhZ60Wbkpt84bpt2LzVm5ze/eOB966z21kwK87gGIFCBSACIFIFKASAGIFCBSACIFIFJAoWfzwxrP/Lr13L3Gecw32/ztpD3zdlKA1z0AkQJECkCkAEQKECkAkQJECkCkAEQKKDQ2u7d5dtjmHNOUtLm8W2cS055n51p+/3/spACvewAiBYgUgEgBiBQgUgAiBYgUgEgBiBRQaGx2b3OO6dYz4xpn3N48vzbl1rnXqWfDTgrwugcgUoBIAYgUgEgBIgUgUoBIAYgUgEgBhVbP3duUdobdlM0Zt7SZss3vPvVZafdr85mfuqd2UoDXPQCRAkQKQKQARAoQKQCRAkQKQKQARAoodDRY1HguWOPMXeOZelPSZvemrqfxGUubx7STArzuAYgUIFIAIgUgUoBIAYgUIFIAIgUgUkChz+aMUtr/GVtEZ/NRci8az0m0kwK87gGIFCBSACIFIFKASAGIFCBSACIFIFJAoc+bz3o7kXYO4OacYNqcV+Oz2ngv0tbQTgrwugcgUoBIAYgUgEgBIgUgUoBIAYgUgEgBhZ6TP7p1ni7tmjfXOe2ebl7zm89ktJMCEClApABECkCkAJECEClApABECkCkAJECWPFsznBNza81ngeXds23SjvjL+3ZsJMCEClApABECkCkAJECEClApABECkCkAJECWPE0nkGW9n+mNF5z2n2fWufN/5P2WXZSACIFiBSASAEiBSBSACIFiBSASAGIFCBSAF+LO6BtakbJeXk565y2PmnfvdHmLKGdFOB1D0CkAJECECkAkQJECkCkAJECECkAkQIKfd58ntfRApnP+np90uYWp7771PPTePbl5vXYSQFe9wBEChApAJECEClApABEChApAJECECmg0GM27fu/ObE5M3XrPN3UPW38XmnPz9S9sJMCvO4BiBQgUgAiBSBSgEgBiBSASAEiBSBSwKWekz9qPJtvcz5rc1Zuc96wcX2mnudbzwHcvJ6pNbSTArzuAYgUIFIAIgUgUoBIAYgUIFIAIgUgUkCho+GatFmnzTm4sYUOm+9rPMdt8/lp/F5p62MnBXjdAxApAJECRApApACRAhApAJECRApApIAXeyzB9xrnBBu/e9o6n0ibx9x8fqau2U4K8LoHIFKASAGIFIBIASIFIFKASAGIFIBIAYXM7v1H4zl3aeckNn7WyRo2nv84ZfMZs5MCvO4BiBQgUgAiBSBSgEgBiBQgUgAiBSBSQKGx2b3G+aNNm3N5U9LOg0s7w84zv7M+dlKA1z0AkQJECkCkAEQKECkAkQJECkCkAEQKKHQ0u7d5blqatDmvxpmytHMAp66ZnefZTgrwugcgUoBIAYgUgEgBIgUgUoBIAYgUgEgBhf4AM+C1MRmms6EAAAAASUVORK5CYII=",contact:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnwAAAJ8CAIAAADrj+sBAAAO9UlEQVR42u3cUW7jSBBEweGC97+y9wjDhXsTWV0R34ZFtSg98CefP4v9/Pz89W+e54m91henrid5zW3vq+3z8lo91zPx//i+z/LPHwBAdAFAdAEA0QUA0QUA0QUARBcARBcAEF0AEF0AEF0AIODTAGZyk/PYGxu4Qztxf9jmbc81J787yd+NiTu9t+4Y37rdnfwsPOkCQIjoAoDoAoDoAgCiCwCiCwCi6wgAQHQBQHQBANEFANEFgO3eU/9o4v7nxOtp2/JN/p/N+8zJ72DyvU88w1t/fyZuXE/sjiddAAgRXQAQXQAQXQBAdAFAdAFAdB0BAIguAIguACC6ACC6ALDd6wh+79bN2+TGbNvua9vO86n7J/lZtO0qT/xNSGq7nz3pAgCiCwCiCwCILgCILgCILgAgugAgugCA6AKA6AKA6AIAv2B7+YBTm6VtG85t+8PJa/6ibaO47X4+9Vr4vDzpAgCiCwCiCwCiCwCILgCILgAgugAgugAgugCA6AKA6AIA/9Gx7eXNm5zJvd+2z2vie2+75uRrTdz3Tp5z245x2xm2mdgdT7oAILoAILoAgOgCgOgCgOg6AgAQXQAQXQBAdAFAdAFAdAGAiE/by5u3PU/t9N76f5xz5rvj85p1zm2b0hPvw1u740kXAEQXAEQXABBdABBdABBdRwAAogsAogsAiC4AiC4AiC4AEPEk91pHHtCh/c+2PeRbN5zb3vupe+PW9952Pn7rfF6edAFAdAEA0QUA0QUA0QUARBcARBcAEF0AEF0AEF0AQHQB4ArHBlTbtmrbdoxPva9T1zPxvU/cDZ7IVrbv8k2v1XavetIFgBDRBQDRBQDRBQBEFwBEFwBE1xEAgOgCgOgCAKILAKILANt9GiNt29ucuNvZtlGcfK22a554r9oSv+96bv2+t2n7nnrSBYAQ0QUA0QUA0QUARBcARBcARNcRAIDoAoDoAgCiCwCiCwDbPRP3SNskd57tTs96X21b0Ld+Xm17yBN/Myfu3k/8PfSkCwCiCwCiCwCILgCILgCIriMAANEFANEFAEQXAEQXAEQXAIh4knubbf/n0wEN3HSN3kADN7fb7tXkvTHxu9x2byS/OxO3uydeT/K3zpMuAISILgCILgCILgAgugAgugAguo4AAEQXAEQXABBdABBdANiubji3bTN58+Zt2xbrxM9r8/kkfxMmbkFP3Jl3z//+tTzpAkCI6AKA6AKA6AIAogsAogsAousIAEB0AUB0AQDRBQDRBYDtnuQeadtrfTqgxZvAbVusE6+57fNK2rxbnjzDtt/nzb+9nnQBoIjoAoDoAoDoAgCiCwCiCwCi6wgAQHQBQHQBANEFANEFgO2eW7dz23ZoT7FnO+uab/28bv2+T/y8kt+L5Bkm7zFPugBwIdEFANEFANEFAEQXAEQXAETXEQCA6AKA6AIAogsAogsA2z1tW6N1BzRwozj5mU7kfHrOOXmGbZvSyTPcvLHftjvtSRcAQkQXAEQXAEQXABBdABBdABBdRwAAogsAogsAiC4AiC4AbPcmX2zibvDEXeXkObftmrbtIU/cG5+obUN+4r3atmM88X19+RtPugAQIroAILoAILoAgOgCgOgCgOg6AgAQXQAQXQBAdAFAdAFgu0/byxM3Oduup20POaltn7nt82ozcb/61u+ya+655lP3oSddAAgRXQAQXQAQXQBAdAFAdAFAdB0BAIguAIguACC6ACC6ALBddGR14j5z3QdWtoOdPMOJ2932bHfehxM3wCe+1sT72ZMuAISILgCILgCILgAgugAgugAguo4AAEQXAEQXABBdABBdANjuTW5pfjFxQ3Xie0+e4an33rbdPfEeS36mt97zyc896dZd5bbfBE+6ACC6ACC6AIDoAoDoAoDoOgIAEF0AEF0AQHQBQHQBQHQBgIj3yx9N3BGduB/bds3J7dPkPZZ8722f+0Q20nve16nXmrjPfOr/eNIFgBDRBQDRBQDRBQBEFwBEFwBE1xEAgOgCgOgCAKILAKILANs9yR3RzXubyZ3etk3gzRvFbfePzz3zeU08n7bfzOQZetIFgAuJLgCILgCILgAgugAgugAguo4AAEQXAEQXABBdABBdANju/fJHp/Y2J+48JyU3ZieezymbN2+T59P2mX45w+S28K2f6eYt+i+v5UkXAEJEFwBEFwBEFwAQXQAQXQAQXUcAAKILAKILAIguAIguAGz3bN5D3rzPfGo/9pS2z73tDG/9vJJbx8lznvg7NvEMk9fsSRcAhhFdABBdABBdAEB0AUB0AUB0HQEAiC4AiC4AILoAILoAsN2n4cqJu7htNm8LJ3d6296X+7nnfNo+983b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"};
   function makeQR(mode){
-    var el=document.getElementById('qr'),row=document.querySelector('.qr-row');
-    el.innerHTML='';row.hidden=false;
+    var el=document.getElementById('qr');
+    el.innerHTML='<img alt="QR code" src="'+QRIMG[mode]+'">';
     document.getElementById('qrCap').innerHTML=mode==='card'?'Scan to open<br>my card':'Scan to save<br>my contact';
-    try{new QRCode(el,{text:mode==='card'?CARD_URL:VQ,width:480,height:480,colorDark:'#000000',colorLight:'#ffffff',correctLevel:mode==='card'?QRCode.CorrectLevel.M:QRCode.CorrectLevel.L});}
-    catch(e){row.hidden=true;}
   }
   makeQR('card');
   document.querySelectorAll('.chip[data-qr]').forEach(function(b,_,all){b.addEventListener('click',function(){makeQR(b.getAttribute('data-qr'));all.forEach(function(o){o.setAttribute('aria-pressed',o===b);});});});
@@ -283,7 +281,7 @@ body.view{justify-content:center}
       rule(pad,botY,100-2*pad,rh,P?14:9);
       contacts(pad,botY+rh+rmg,o);
     }else{
-      var qc=document.querySelector('#qr canvas'),cap=document.getElementById('qrCap').innerHTML.split('<br>');
+      var qc=document.querySelector('#qr img'),cap=document.getElementById('qrCap').innerHTML.split('<br>');
       function qrbox(x,y,s,p,r){c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=1.8*u;c.shadowOffsetY=.8*u;c.fillStyle='#fff';rr(x,y,s,s,r);c.fill();c.restore();
         if(qc){c.imageSmoothingEnabled=false;c.drawImage(qc,(x+p)*u,(y+p)*u,(s-2*p)*u,(s-2*p)*u);}}
       if(!P){
@@ -317,8 +315,7 @@ body.view{justify-content:center}
       var cv=drawCard(side);
       cv.toBlob(function(b){
         if(!b){showImg(cv);return;}
-        if(dl){dl.save({filename:'Albert-Agyapong-card-'+side+'.png',data:b}).catch(function(e){if(e&&e.code==='declined')return;showImg(cv);});}
-        else showImg(cv);
+        try{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Albert-Agyapong-card-'+side+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);}catch(e){showImg(cv);}
       },'image/png');
     });
   });
@@ -326,13 +323,10 @@ body.view{justify-content:center}
   var vc=document.getElementById('vc'),vt=document.getElementById('vcText');
   document.getElementById('saveBtn').addEventListener('click',function(){
     try{
-      var f=new File([vcf],'Albert-Agyapong.vcf',{type:'text/vcard'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){
-        navigator.share({files:[f],title:'Albert Agyapong'}).catch(function(err){if(!err||err.name!=='AbortError')show();});
-        return;
-      }
-    }catch(e){}
-    show();
+      var blob=new Blob([vcf],{type:'text/vcard'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=u;a.download='Albert-Agyapong.vcf';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);
+    }catch(e){show();}
   });
   function show(){vt.value=vcf;vc.hidden=false;vc.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});}
   document.getElementById('copyBtn').addEventListener('click',function(){

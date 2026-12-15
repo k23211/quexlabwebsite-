@@ -14,13 +14,7 @@ const NAV = [
 ];
 const DESKTOP_NAV = NAV.filter((item) => item.href !== "/contact");
 
-type Props = {
-  /** "overlay" sits on top of a dark hero image. "light" is for every other page. */
-  variant?: "light" | "overlay";
-};
-
-export default function MobileNav({ variant = "light" }: Props) {
-  const overlay = variant === "overlay";
+export default function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -36,53 +30,32 @@ export default function MobileNav({ variant = "light" }: Props) {
   return (
     <nav
       aria-label="Main"
-      className={
-        overlay
-          ? "absolute inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8 sm:pt-6"
-          : "shell relative z-40 py-4 sm:py-5"
-      }
+      className="relative z-40"
     >
-      <div className="relative flex items-center justify-between gap-4">
+      <div className="relative flex items-center justify-between gap-4 border-b border-line py-4 sm:py-5">
         {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white">
-            <LogoMark size={24} />
-          </span>
-          <span
-            className={`text-base font-semibold tracking-[-0.03em] ${
-              overlay ? "text-white" : "text-ink"
-            }`}
-          >
+          <LogoMark size={32} />
+          <span className="text-base font-semibold tracking-[-0.03em] text-ink">
             Quex<span className="text-leaf">lab</span>
           </span>
         </Link>
 
         {/* Desktop links */}
-        <div
-          className={`hidden items-center md:flex ${
-            overlay
-              ? "gap-2"
-              : "gap-1 rounded-full border border-line bg-white p-1"
-          }`}
-        >
+        <div className="hidden items-center gap-1 md:flex">
           {DESKTOP_NAV.map((item) => {
             const active = pathname === item.href;
-            const cls = overlay
-              ? `pill ${active ? "pill-active" : ""}`
-              : `rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-ink text-white"
-                    : "text-ink-soft hover:bg-paper hover:text-ink"
-                }`;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={cls}
+                className={`px-3 py-2 text-sm font-medium transition-colors ${
+                  active ? "text-ink" : "text-ink-soft hover:text-ink"
+                }`}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -94,14 +67,10 @@ export default function MobileNav({ variant = "light" }: Props) {
         {/* Desktop button */}
         <Link
           href="/contact"
-          className={`btn hidden md:inline-flex ${
-            overlay ? "btn-light" : "btn-dark"
-          }`}
+          className="btn btn-dark hidden md:inline-flex"
         >
           Start a project
-          <span className="btn-icon">
-            <ArrowIcon direction="up-right" />
-          </span>
+          <ArrowIcon direction="up-right" />
         </Link>
 
         {/* Mobile menu button */}
@@ -110,11 +79,7 @@ export default function MobileNav({ variant = "light" }: Props) {
           aria-expanded={open}
           aria-controls="site-navigation"
           aria-label={open ? "Close navigation" : "Open navigation"}
-          className={`grid h-11 w-11 place-items-center rounded-full md:hidden ${
-            overlay
-              ? "bg-white/15 text-white backdrop-blur-md"
-              : "border border-line bg-white text-ink"
-          }`}
+          className="grid h-10 w-10 place-items-center border border-line bg-white text-ink md:hidden"
           onClick={() => setOpen(!open)}
         >
           <span className="flex flex-col items-center gap-1.5">
@@ -136,7 +101,7 @@ export default function MobileNav({ variant = "light" }: Props) {
       {open && (
         <div
           id="site-navigation"
-          className="absolute inset-x-4 top-full mt-2 rounded-3xl border border-line bg-white p-2 shadow-[0_20px_40px_-20px_rgba(15,26,22,0.35)] sm:inset-x-8 md:hidden"
+          className="absolute inset-x-0 top-full border border-line bg-white p-2 md:hidden"
         >
           {NAV.map((item) => {
             const active = pathname === item.href;
@@ -146,8 +111,8 @@ export default function MobileNav({ variant = "light" }: Props) {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-2xl px-4 py-3 text-base font-medium ${
-                  active ? "bg-paper text-ink" : "text-ink-soft"
+                className={`block px-4 py-3 text-base font-medium ${
+                  active ? "text-ink" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {item.label}

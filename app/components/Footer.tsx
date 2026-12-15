@@ -23,10 +23,9 @@ export default function Footer() {
               An independent software studio building mobile apps, websites, and
               digital products in Ghana and beyond.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
+            <p className="mt-5 text-sm font-medium text-ink-soft">
               Kumasi, Ghana
-            </span>
+            </p>
           </div>
 
           <div className="text-left">
@@ -61,16 +60,6 @@ export default function Footer() {
           <span>Software built for real life.</span>
         </div>
 
-        <p
-          aria-hidden
-          className="wordmark mt-6 select-none text-center"
-          style={{
-            fontSize: "clamp(4rem, 19.5vw, 17rem)",
-            paddingBlock: "0.06em 0.1em",
-          }}
-        >
-          Quexlab
-        </p>
       </div>
     </footer>
   );
