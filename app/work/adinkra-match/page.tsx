@@ -8,7 +8,7 @@ import { ArrowIcon, INK, PAPER } from "../../theme";
 
 export const metadata: Metadata = {
   title: "Adinkra Match | Quexlab Technologies",
-  description: "Adinkra Match is a match-3 puzzle game inspired by Adinkra symbols and kente patterns.",
+  description: "Adinkra Match is a puzzle game where players match Adinkra symbols and kente patterns.",
   alternates: { canonical: "https://quexlabwebsite.vercel.app/work/adinkra-match" },
 };
 
@@ -48,7 +48,7 @@ export default function AdinkraMatchPage() {
               <span className="muted-text">the symbols that carry meaning.</span>
             </h1>
             <p className="mt-7 max-w-lg text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
-              Adinkra Match is a match-3 puzzle game built around Adinkra
+              Adinkra Match is a puzzle game where players match Adinkra
               symbols, kente patterns, and a set of game modes designed for
               curious players.
             </p>

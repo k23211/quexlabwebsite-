@@ -31,10 +31,10 @@ const HIGHLIGHTS = [
 ];
 
 const FEATURES = [
-  "Buy and sell farm-related products",
+  "Buy and sell products for farms",
   "Track tasks and farm operations",
   "Connect with a farming community",
-  "Get help with AI-powered tools",
+  "Get help from AI tools",
 ];
 
 const GREEN_TINT = "#E3EDD5";

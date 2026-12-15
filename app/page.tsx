@@ -7,7 +7,7 @@ import { ArrowIcon } from "./theme";
 export const metadata: Metadata = {
   title: "Software Studio in Ghana | Quexlab Technologies",
   description:
-    "Quexlab Technologies designs and builds mobile apps, websites, games, and digital products in Kumasi, Ghana.",
+    "Quexlab Technologies designs and builds mobile apps, websites, games, and digital products in Ghana.",
 };
 
 const PROJECTS = [
@@ -25,7 +25,7 @@ const PROJECTS = [
     title: "Adinkra Match",
     category: "Mobile game",
     description:
-      "A match-3 puzzle game featuring Adinkra symbols and patterns from Akan visual culture.",
+      "A puzzle game where players match Adinkra symbols and patterns from Akan visual culture.",
     image: "/adinkra-match-1.png",
     alt: "Adinkra Match game screens",
     href: "/work/adinkra-match",
@@ -102,10 +102,10 @@ export default function Home() {
           <div className="grid gap-10 border-b border-line py-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20">
             <div className="text-left">
               <p className="text-sm font-semibold text-forest">
-                Software studio · Kumasi, Ghana
+                Software studio in Ghana
               </p>
               <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                We build software for real-world work.
+                We build software for everyday work.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
                 Quexlab Technologies designs and builds mobile apps, websites,
@@ -140,8 +140,7 @@ export default function Home() {
           </div>
 
           <p className="border-b border-line py-4 text-sm text-ink-soft">
-            Independent software studio based in Kumasi, working with teams
-            across Ghana and beyond.
+            Software for businesses and communities in Ghana and beyond.
           </p>
         </section>
 

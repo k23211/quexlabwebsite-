@@ -12,14 +12,13 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Quexlab Technologies | Software Studio in Kumasi, Ghana",
+  title: "Quexlab Technologies | Software Studio in Ghana",
   description:
-    "Quexlab Technologies is a software studio in Kumasi, Ghana, building mobile apps, websites, games, and agriculture technology, including Agriquex Hub and Adinkra Match.",
+    "Quexlab Technologies is a software studio in Ghana, building mobile apps, websites, games, and agriculture technology, including Agriquex Hub and Adinkra Match.",
   keywords: [
     "Quexlab",
     "Quexlab Technologies",
     "software studio Ghana",
-    "Kumasi software company",
     "mobile app development Ghana",
     "website development Ghana",
     "agriculture technology Ghana",

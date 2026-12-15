@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const VALUES = [
   "Founders",
   "Live products",
-  "Culture-rooted design",
+  "Design inspired by culture",
   "Built for everyone",
 ];
 
@@ -39,7 +39,7 @@ const FOUNDERS = [
   },
   {
     name: "Richard Lontah",
-    role: "Co-Founder",
+    role: "Co founder",
     icon: Users,
     photo: "/richard.jpg",
     bio: "Bringing strong leadership and management to the team.",
@@ -149,7 +149,7 @@ export default function About() {
           <p className="mt-8 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
             Quexlab Technologies is a team providing digital solutions to people
             everywhere. We build tools people actually use, from agricultural
-            data platforms to culturally-inspired games designed to be fresh and
+            data platforms to games inspired by local culture, designed to be fresh and
             playable. One of those tools is{" "}
             <strong className="font-semibold text-ink">Agriquex Hub</strong>,
             our agricultural data platform built to support farmers with the

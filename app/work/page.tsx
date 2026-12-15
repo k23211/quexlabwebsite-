@@ -79,7 +79,7 @@ const PROJECTS: WorkItem[] = [
     badge: "Mobile game",
     BadgeIcon: Gamepad2,
     description:
-      "A match-3 puzzle game built around Adinkra symbols and kente patterns. A playful way to explore Akan visual culture.",
+      "A puzzle game where players match Adinkra symbols and kente patterns. A playful way to explore Akan visual culture.",
     href: "https://play.google.com/store/apps/details?id=com.adinkramatchgh.game",
     tint: "#F2E4C4",
     screenshots: ADINKRA_SCREENSHOTS,

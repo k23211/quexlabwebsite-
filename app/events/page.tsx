@@ -16,8 +16,8 @@ const SPEAKERS = [
     role: "Host · Broadcast Journalist, Citi FM / Channel One TV",
   },
   {
-    name: "Daniel Obiri-Yeboah",
-    role: "Co-host · Secretary, Agriquex Hub",
+    name: "Daniel Obiri Yeboah",
+    role: "Co host · Secretary, Agriquex Hub",
   },
   {
     name: "Christina Oshin",
@@ -25,7 +25,7 @@ const SPEAKERS = [
   },
   {
     name: "Richard Lontah",
-    role: "Guest speaker · Co-founder, Quexlab Technologies",
+    role: "Guest speaker · Co founder, Quexlab Technologies",
   },
   {
     name: "Isaac Adjei",
